@@ -1,0 +1,143 @@
+/* Quick Notes styles. The page layout and the form are done; TODO 5 is the notes themselves. */
+
+:root {
+  --bg: #f5f4fb;
+  --card: #ffffff;
+  --ink: #1d1b3a;
+  --muted: #67648a;
+  --line: #e3e1f0;
+  --accent: #4f46e5;
+  --accent-dark: #4338ca;
+  --danger: #b42318;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.02em; }
+.muted { color: var(--muted); margin: 0; font-size: 0.9rem; }
+
+.composer {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(29, 27, 58, 0.05);
+}
+.composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+textarea { width: 100%; min-height: 72px; border: 0; outline: none; resize: vertical; font: inherit; color: inherit; background: transparent; }
+.composer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+
+button { font: inherit; cursor: pointer; border-radius: 10px; }
+#save { background: var(--accent); color: #fff; border: 0; padding: 8px 16px; font-weight: 600; }
+#save:hover { background: var(--accent-dark); }
+#save:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.35); outline-offset: 2px; }
+#save:disabled { opacity: 0.6; cursor: wait; }
+
+.error { color: var(--danger); margin: 8px 0 0; font-size: 0.9rem; }
+.empty { text-align: center; color: var(--muted); margin-top: 40px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+
+/* Notes list */
+.notes {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+/* Individual note card */
+.note {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-width: 0;
+  box-shadow: 0 2px 5px rgba(29, 27, 58, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(29, 27, 58, 0.08);
+}
+
+/* Note text */
+.note p {
+  margin: 0 0 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 35px;
+}
+
+/* Time and Delete button */
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.delete {
+  background: #fff1f0;
+  color: var(--danger);
+  border: 1px solid #f5d0cc;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.delete:hover {
+  background: #ffe1de;
+}
+
+.delete:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+  .wrap {
+    padding: 22px 14px 40px;
+  }
+
+  .top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .notes {
+    grid-template-columns: 1fr;
+  }
+
+  .composer {
+    padding: 12px;
+  }
+}
