@@ -2,7 +2,7 @@
 
 A small notes app: an Express API that keeps notes in a JSON file, and a page that lists, adds and deletes them with fetch(), without reloading.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+**Live app:** (https://quick-notes-app-k6e4.onrender.com/)
 
 **Built for:** Workora Full Stack Development, Task 1 (Quick Note Application)
 
